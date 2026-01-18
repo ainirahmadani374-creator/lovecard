@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Letter for Arwin</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+      overflow-x: hidden;
+    }
+
+    /* Falling hearts */
+    .heart {https://1drv.ms/f/c/F990D34B75763AC6/IgCERxz_xiQsTr3a4gddEBZ3ATZ3rzhCt5c6WLm-7n0TNds?e=jR7u5f
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 0, 80, 0.6);
+      font-size: 18px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      color: #7a1c3b;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    /* Envelope */
+    .envelope {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-bottom: 40px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      font-family: 'Georgia', serif;
+    }
+
+    .message-display {
+      margin-top: 20px;
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.6rem;
+      color: #7a1c3b;
+      min-height: 60px;
+    }
+
+    button, select, input {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #d6336c;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #b92d5b;
+    }
+
+    /* Music toggle */
+    .music-toggle {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    /* Countdown */
+    .countdown {
+      text-align: center;
+      font-size: 1.5rem;
+      color: #7a1c3b;
+      margin: 40px 0;
+    }
+
+    /* Poem */
+    .poem {
+      margin-top: 20px;
+      font-style: italic;
+      color: #5a1028;
+      text-align: center;
+    }
+
+    /* Map placeholder */
+    .map {
+      height: 250px;
+      background: #f7c1d9;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7a1c3b;
+      margin-top: 30px;
+    }
+
+    /* Decorative selectors */
+    .selectors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #7a1c3b;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Untuk Arwin Sayangku Cintaku</h1>
+    <p>Surat cinta kecil dari aku</p>
+  </header>
+
+  <div class="container">
+    <div class="music-toggle">
+      <button onclick="toggleMusic()">🎵 Toggle Piano Music</button>
+      <audio id="music" loop>
+        <source src="https://pixabay.com/id/music/klasik-modern-romantic-piano-solo-more-on-httpsmirceaiancubandcampcom-334668/" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <div class="envelope">
+      <h2>Write Your Message</h2>
+      <textarea id="messageInput" placeholder="aku sayang kamu, sayang yang tumbuh pelan pelan tapi dalam. Sama kamu, aku belajar kalau cinta ngga selalu soal kata besar atau janji tinggi, tapi tentang hadir, tentang bertahan, dan tentang saling ngertiin di hari hari yang ngga selalu mudah, aku sayang caramu berjuang, bahkan saat kamu sendiri belum sepenuhnya percaya sama diri kamu sendiri.
+Kalau suatu hari kamu ngerasa cape, bingung, atau ngerasa kurang, tolong ingat satu hal di sini ada aku yang percaya sama kamu, yang bangga sama setiap langkah kecil yang kamu ambil, dan yang ngga ke mana mana, kamu ngga harus selalu kuat, ngga harus selalu jadi apa apa sekarang, cukup jadi kamu, dan izinin aku buat terus sayang dan nemenin kamu, hari ini, besok, dan seterusnyaa"></textarea>
+      <br />
+      <button onclick="openEnvelope()">Open Envelope 💌</button>
+      <div class="message-display" id="messageDisplay"></div>
+
+      <div class="selectors">
+        <select>
+          <option>Wax Seal: Classic Red</option>
+          <option>Wax Seal: Gold Rose</option>
+          <option>Wax Seal: Vintage Heart</option>
+        </select>
+        <select>
+          <option>Floral Border: Roses</option>
+          <option>Floral Border: Peonies</option>
+          <option>Floral Border: Wildflowers</option>
+        </select>
+      </div>
+    </div>
+
+    <h2>Photo Gallery</h2>
+    <input type="file" multiple accept="image/*" onchange="loadImages(event)" />
+    <div class="gallery" id="gallery"></div>
+
+    <div class="countdown" id="countdown"></div>
+
+    <div style="text-align:center">
+      <button onclick="generatePoem()">✨ Generate Secret Romantic Poem</button>
+      <div class="poem" id="poem"></div>
+    </div>
+  </div>
+
+  <footer>
+    Made with love 💖
+  </footer>
+
+  <script>
+    // Falling hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 300);
+
+    // Envelope
+    function openEnvelope() {
+      const text = document.getElementById('messageInput').value;
+      document.getElementById('messageDisplay').innerText = text;
+    }
+
+    // Music
+    function toggleMusic() {
+      const music = document.getElementById('music');
+      music.paused ? music.play() : music.pause();
+    }
+
+    // Gallery
+    function loadImages(event) {
+      const gallery = document.getElementById('gallery');
+      gallery.innerHTML = '';
+      Array.from(event.target.files).forEach(file => {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        gallery.appendChild(img);
+      });
+    }
+
+    // Countdown
+    const targetDate = new Date(2025,8,28);
+    setInterval(() => {
+      const now = new Date();
+      const diff = targetDate - now;
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('countdown').innerText = `⏳ ${days} days until our special day`;
+      }
+    }, 1000);
+
+    // Poem generator
+    function generatePoem() {
+      const poems = [
+        'In every heartbeat, your name softly stays, a quiet forever in ordinary days.',
+        'Your love is my map, my north and my home, wherever I wander, I’m never alone.',
+        'Between all the moments, both fragile and true, my favorite place is always you.'
+      ];
+      document.getElementById('poem').innerText = poems[Math.floor(Math.random() * poems.length)];
+    }
+  </script>
+</body>
+</html>
